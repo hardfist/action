@@ -167,14 +167,14 @@ runs:
             echo "::warning::Hash verification is not available when installing from a branch."
           fi
           source $HOME/.cargo/env
-          cargo install --locked --git https://github.com/CodSpeedHQ/codspeed --branch "$RUNNER_VERSION" codspeed-runner
+          cargo install --locked --git https://github.com/hardfist/codspeed --branch "$RUNNER_VERSION" codspeed-runner
         elif [ "$VERSION_TYPE" = "rev" ]; then
           # Install from specific commit/rev using cargo
           if [ "$SKIP_HASH_CHECK_WARNING" != "true" ]; then
             echo "::warning::Hash verification is not available when installing from a revision."
           fi
           source $HOME/.cargo/env
-          cargo install --locked --git https://github.com/CodSpeedHQ/codspeed --rev "$RUNNER_VERSION" codspeed-runner
+          cargo install --locked --git https://github.com/hardfist/codspeed --rev "$RUNNER_VERSION" codspeed-runner
         else
           # Release version - download to temp file and verify hash
           INSTALLER_URL="https://codspeed.io/v$RUNNER_VERSION/install.sh"
